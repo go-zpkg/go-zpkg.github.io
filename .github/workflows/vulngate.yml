@@ -79,8 +79,8 @@ jobs:
       - name: every module, judged by vulngate
         run: |
           set -eu
-          go install golang.org/x/vuln/cmd/govulncheck@latest
-          go install github.com/go-fleettools/fleettools/cmd/vulngate@v0.23.0
+          go -C "${{ github.workspace }}/tools/govulncheck" install golang.org/x/vuln/cmd/govulncheck
+          go -C "${{ github.workspace }}/tools/vulngate" install github.com/go-fleettools/fleettools/cmd/vulngate
           BIN="$(go env GOPATH)/bin"
           cd tools/vulnmods
           go run . -root ../.. -govulncheck "$BIN/govulncheck" -vulngate "$BIN/vulngate"
