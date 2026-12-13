@@ -1,6 +1,6 @@
 module github.com/go-zpkg/go-zpkg.github.io/tools/wasmstage
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/go-zpkg/artifact v0.87.0
