@@ -91,6 +91,12 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
   blurb = "**Where the first compiler comes from.** It starts from live-bootstrap's hex0 seed, a few hundred bytes of machine code, and ends with gcc 15.2.0 and glibc 2.41 for x86_64 and aarch64. Every stage is a public signed image, built on GitHub-hosted runners from public sources, so anyone can replay it.<br><br>On x86_64 the toolchain rebuilt with itself is the same image, down to the digest. On aarch64 all three images were rebuilt on 2026-12-26 by jobs holding no signing key, and matched entry by entry. **The packages published today are not built from it yet**: that is the next milestone. Digests and limits are in [the documentation](https://go-zpkg.github.io/docs/main/seed/)."
 
 [[params.repos]]
+  name = "sources"
+  url = "https://github.com/go-zpkg/sources"
+  status = "active"
+  blurb = "**Source archives as signed OCI artifacts**, for tests and builds that need the original tarball. The repository is reserved for them and holds no archive yet."
+
+[[params.repos]]
   name = "registry-viewer"
   pkg = "github.com/go-zpkg/registry-viewer"
   url = "https://github.com/go-zpkg/registry-viewer"
