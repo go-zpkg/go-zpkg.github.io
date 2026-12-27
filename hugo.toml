@@ -85,6 +85,12 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
   blurb = "**The recipes we own** — 234 of them, `package.hcl` only. Renamed from `pantry-overlay` on 2026-11-16, because both halves of that name were becoming false: `pantry` is pkgx's word rather than ours, and `overlay` describes a relationship to an upstream that is being removed. `recipes` names the contents, which stays true before and after.<br><br>It is still consumed as an overlay today, through `ZPKG_RECIPES_OVERLAY`: each recipe here overrides the matching one in the **pkgx pantry**, and what is absent falls back to that pantry, since `PantryBase` still reads it at resolve time. That began as corrections — a pantry recipe can be unsatisfiable against the current registry, as curl, wget and git pinning `openssl.org: ^1.1` are against openssl 3.x and 4.x — and it is now also where the **sovereign** recipes are written, from each project's own files, with provenance and a signature-verified digest. The base toolchain's members are written; its closure still names 22 projects that have none, so it resolves and does not yet build."
 
 [[params.repos]]
+  name = "seed"
+  url = "https://github.com/go-zpkg/seed"
+  status = "ready"
+  blurb = "**Where the first compiler comes from.** It starts from live-bootstrap's hex0 seed, a few hundred bytes of machine code, and ends with gcc 15.2.0 and glibc 2.41 for x86_64 and aarch64. Every stage is a public signed image, built on GitHub-hosted runners from public sources, so anyone can replay it.<br><br>On x86_64 the toolchain rebuilt with itself is the same image, down to the digest. On aarch64 all three images were rebuilt on 2026-12-26 by jobs holding no signing key, and matched entry by entry. **The packages published today are not built from it yet**: that is the next milestone. Digests and limits are in [the documentation](https://go-zpkg.github.io/docs/main/seed/)."
+
+[[params.repos]]
   name = "registry-viewer"
   pkg = "github.com/go-zpkg/registry-viewer"
   url = "https://github.com/go-zpkg/registry-viewer"
